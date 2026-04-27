@@ -64,9 +64,7 @@ IGNORABLE_EXCEPTIONS = {'SomaError': SomaError}
 
 def _run_extract_stats(morph, config, process_subtrees):
     """The function to be called by multiprocessing.Pool.imap_unordered."""
-    if not isinstance(morph, (Morphology, Population)):
-        morph = nm.load_morphologies(morph, process_subtrees=process_subtrees)
-    return morph.name, extract_stats(morph, config)
+    pass
 
 
 def extract_dataframe(morphs, config, n_workers=1, process_subtrees=False):
@@ -95,30 +93,7 @@ def extract_dataframe(morphs, config, n_workers=1, process_subtrees=False):
         An example config can be found at:
 
     """
-    if isinstance(morphs, Morphology):
-        morphs = [morphs]
-    elif isinstance(morphs, Population):
-        morphs = morphs._files  # pylint: disable=protected-access
-
-    func = partial(_run_extract_stats, config=config, process_subtrees=process_subtrees)
-    if n_workers == 1:
-        stats = list(map(func, morphs))
-    else:
-        if any(isinstance(i, Morphology) for i in morphs):
-            raise ValueError("Can only process morphologies given as file paths when n_workers > 1")
-        if n_workers > os.cpu_count():
-            warnings.warn(f'n_workers ({n_workers}) > os.cpu_count() ({os.cpu_count()}))')
-        with multiprocessing.Pool(n_workers) as pool:
-            stats = list(pool.imap(func, morphs))
-
-    columns = [('property', 'name')] + [
-        (key1, key2) for key1, data in stats[0][1].items() for key2 in data
-    ]
-    rows = [
-        [name] + list(flatten(features.values() for features in data.values()))
-        for name, data in stats
-    ]
-    return pd.DataFrame(columns=pd.MultiIndex.from_tuples(columns), data=rows)
+    pass
 
 
 extract_dataframe.__doc__ = extract_dataframe.__doc__.strip() + "\n\t" + str(EXAMPLE_STATS_CONFIG)

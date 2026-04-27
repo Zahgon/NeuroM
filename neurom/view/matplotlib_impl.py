@@ -65,24 +65,11 @@ TREE_COLOR = {
 
 def _implicit_ax(plot_func, params=None):
     """Sets ``ax`` arg for plot functions if ``ax`` is not set originally."""
-
-    @wraps(plot_func)
-    def wrapper(*args, **kwargs):
-        fig = None
-        ax = kwargs.get('ax', None)
-        if ax is None and len(args) == 1:
-            fig, ax = matplotlib_utils.get_figure(params=params)
-            kwargs['ax'] = ax
-        res = plot_func(*args, **kwargs)
-        if fig:
-            matplotlib_utils.plot_style(fig=fig, ax=ax)
-        return res
-
-    return wrapper
+    pass
 
 
 def _implicit_ax3d(plot_func):
-    return _implicit_ax(plot_func, {'projection': '3d'})
+    pass
 
 
 def _plane2col(plane):

@@ -56,22 +56,11 @@ def is_composite_type(subtype):
 
 
 def _is_sequence(obj):
-    return isinstance(obj, collections.abc.Sequence) and not isinstance(obj, str)
+    pass
 
 
 def _int_or_tuple(values):
-    if isinstance(values, Enum):
-        return _int_or_tuple(values.value)
-
-    if isinstance(values, (int, SectionType)):
-        return int(values)
-
-    if _is_sequence(values):
-        if len(values) == 1:
-            return _int_or_tuple(values[0])
-        return tuple(_int_or_tuple(v) for v in values)
-
-    raise ValueError(f"Could not cast {values} to int or tuple of ints.")
+    pass
 
 
 # pylint: disable=redefined-builtin
@@ -92,25 +81,7 @@ class _ArgsIntsOrTuples(EnumMeta):
 
 def _create_neurite_type(cls, value, name=None):
     """Construct and return a cls type."""
-    obj = object.__new__(cls)
-
-    # this is an optimization to avoid checks during runtime
-    if _is_sequence(value):
-        subtypes = value
-        root_type = value[0]
-    else:
-        subtypes = (value,)
-        root_type = value
-
-    setattr(obj, "_value_", value)
-
-    if name:
-        setattr(obj, "_name_", name)
-
-    obj.subtypes = subtypes
-    obj.root_type = root_type
-
-    return obj
+    pass
 
 
 # for backward compatibility with 'v1' version
@@ -212,7 +183,7 @@ def tree_type_checker(*ref):
 
         def check_tree_type(_):
             """Always returns true."""
-            return True
+            pass
 
     else:
 
@@ -222,7 +193,7 @@ def tree_type_checker(*ref):
             Returns:
                 True if ref in the same type as tree.type or ref is NeuriteType.all
             """
-            return tree.type in ref
+            pass
 
     check_tree_type.type = ref
 

@@ -38,11 +38,7 @@ from neurom.exceptions import NeuroMError
 
 
 def _raise_if_not_bifurcation(section):
-    n_children = len(section.children)
-    if n_children != 2:
-        raise NeuroMError(
-            'A bifurcation point must have exactly 2 children, found {}'.format(n_children)
-        )
+    pass
 
 
 def local_bifurcation_angle(bif_point):
@@ -53,26 +49,7 @@ def local_bifurcation_angle(bif_point):
     The bifurcation angle is defined as the angle between the first non-zero
     length segments of a bifurcation point.
     """
-
-    def skip_0_length(sec):
-        """Return the first point with non-zero distance to first point."""
-        p0 = sec[0]
-        cur = sec[1]
-        for i, p in enumerate(sec[1:]):
-            if not np.all(p[: COLS.R] == p0[: COLS.R]):
-                cur = sec[i + 1]
-                break
-
-        return cur
-
-    _raise_if_not_bifurcation(bif_point)
-
-    ch0, ch1 = (
-        skip_0_length(bif_point.children[0].points),
-        skip_0_length(bif_point.children[1].points),
-    )
-
-    return morphmath.angle_3points(bif_point.points[-1], ch0, ch1)
+    pass
 
 
 def remote_bifurcation_angle(bif_point):
@@ -83,11 +60,7 @@ def remote_bifurcation_angle(bif_point):
     The angle is defined as between the bifurcation point and the
     last points in the out-going sections.
     """
-    _raise_if_not_bifurcation(bif_point)
-
-    return morphmath.angle_3points(
-        bif_point.points[-1], bif_point.children[0].points[-1], bif_point.children[1].points[-1]
-    )
+    pass
 
 
 def bifurcation_partition(bif_point, iterator_type=Section.ipreorder):
@@ -98,11 +71,7 @@ def bifurcation_partition(bif_point, iterator_type=Section.ipreorder):
     The number of nodes in each child tree is counted. The partition is
     defined as the ratio of the largest number to the smallest number.
     """
-    _raise_if_not_bifurcation(bif_point)
-
-    n, m = partition_pair(bif_point, iterator_type=iterator_type)
-
-    return max(n, m) / min(n, m)
+    pass
 
 
 def partition_asymmetry(bif_point, uylings=False, iterator_type=Section.ipreorder):
@@ -117,17 +86,7 @@ def partition_asymmetry(bif_point, uylings=False, iterator_type=Section.ipreorde
     of the number of bifurcations in the two child subtrees
     at each branch point.
     """
-    _raise_if_not_bifurcation(bif_point)
-
-    n, m = partition_pair(bif_point, iterator_type=iterator_type)
-
-    if n == m == 1:
-        # By definition the asymmetry A(1, 1) is zero
-        return 0.0
-
-    c = 2.0 if uylings else 0.0
-
-    return abs(n - m) / abs(n + m - c)
+    pass
 
 
 def partition_pair(bif_point, iterator_type=Section.ipreorder):
@@ -137,10 +96,7 @@ def partition_pair(bif_point, iterator_type=Section.ipreorder):
     pairs is the number of bifurcations in the two child subtrees
     at each branch point.
     """
-    return (
-        float(len(list(iterator_type(bif_point.children[0])))),
-        float(len(list(iterator_type(bif_point.children[1])))),
-    )
+    pass
 
 
 def sibling_ratio(bif_point, method='first'):
@@ -151,19 +107,7 @@ def sibling_ratio(bif_point, method='first'):
     0 and 1. Method argument allows one to consider mean diameters
     along the child section instead of diameter of the first point.
     """
-    _raise_if_not_bifurcation(bif_point)
-
-    if method == 'first':
-        # the first point is the same as the parent last point
-        n = bif_point.children[0].points[1, COLS.R]
-        m = bif_point.children[1].points[1, COLS.R]
-    elif method == 'mean':
-        n = neurom.features.section.section_mean_radius(bif_point.children[0])
-        m = neurom.features.section.section_mean_radius(bif_point.children[1])
-    else:
-        raise ValueError('Please provide a valid method for sibling ratio, found %s' % method)
-
-    return min(n, m) / max(n, m)
+    pass
 
 
 def diameter_power_relation(bif_point, method='first'):
@@ -176,21 +120,7 @@ def diameter_power_relation(bif_point, method='first'):
 
     diameter_power_relation==1 means perfect Rall ratio
     """
-    _raise_if_not_bifurcation(bif_point)
-
-    if method == 'first':
-        # the first point is the same as the parent last point
-        d_child = bif_point.points[-1, COLS.R]
-        d_child1 = bif_point.children[0].points[1, COLS.R]
-        d_child2 = bif_point.children[1].points[1, COLS.R]
-    elif method == 'mean':
-        d_child = neurom.features.section.section_mean_radius(bif_point)
-        d_child1 = neurom.features.section.section_mean_radius(bif_point.children[0])
-        d_child2 = neurom.features.section.section_mean_radius(bif_point.children[1])
-    else:
-        raise ValueError('Please provide a valid method for sibling ratio, found %s' % method)
-
-    return (d_child / d_child1) ** (1.5) + (d_child / d_child2) ** (1.5)
+    pass
 
 
 def downstream_pathlength_asymmetry(
@@ -207,15 +137,4 @@ def downstream_pathlength_asymmetry(
         The absolute difference between the downstream path distances of the two children, divided
         by the normalization length.
     """
-    _raise_if_not_bifurcation(bif_point)
-    return (
-        abs(
-            neurom.features.section.downstream_pathlength(
-                bif_point.children[0], iterator_type=iterator_type
-            )
-            - neurom.features.section.downstream_pathlength(
-                bif_point.children[1], iterator_type=iterator_type
-            ),
-        )
-        / normalization_length
-    )
+    pass

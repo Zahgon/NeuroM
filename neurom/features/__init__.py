@@ -219,25 +219,7 @@ def feature(shape, namespace: NameSpace, name=None):
 
     def inner(func):
         @wraps(func)
-        def scalar_wrapper(*args, **kwargs):
-            res = func(*args, **kwargs)
-            try:
-                return res.tolist()
-            except AttributeError:
-                return res
-
-        @wraps(func)
-        def matrix_wrapper(*args, **kwargs):
-            res = func(*args, **kwargs)
-            return np.array(res).tolist()
-
-        if shape == ():
-            decorated_func = scalar_wrapper
-        else:
-            decorated_func = matrix_wrapper
-
-        _register_feature(namespace, name or func.__name__, decorated_func, shape)
-        return decorated_func
+        pass
 
     return inner
 
@@ -252,26 +234,7 @@ from neurom.features import population  # noqa, isort: skip
 
 def _features_catalogue():
     """Returns a string with all the available builtin features."""
-    indentation = "\t"
-    preamble = "\n    .. Builtin Features:\n"
-
-    def format_category(category):
-        separator = "-" * len(category)
-        return f"\n{indentation}{category}\n{indentation}{separator}"
-
-    def format_features(features):
-        prefix = f"\n{indentation}* "
-        return prefix + f"{prefix}".join(sorted(features))
-
-    return preamble + "".join(
-        [
-            format_category(category) + format_features(features) + "\n"
-            for category, features in zip(
-                ("Population", "Morphology", "Neurite"),
-                (_POPULATION_FEATURES, _MORPHOLOGY_FEATURES, _NEURITE_FEATURES),
-            )
-        ]
-    )
+    pass
 
 
 # Update the get docstring to include all available builtin features

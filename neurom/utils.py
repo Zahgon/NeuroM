@@ -41,30 +41,17 @@ from neurom.exceptions import NeuroMDeprecationWarning
 
 def warn_deprecated(msg):
     """Issue a deprecation warning."""
-    warnings.warn(msg, category=NeuroMDeprecationWarning, stacklevel=3)
+    pass
 
 
 def deprecated(fun_name=None, msg=""):
     """Issue a deprecation warning for a function."""
-
-    def _deprecated(fun):
-        """Issue a deprecation warning for a function."""
-
-        @wraps(fun)
-        def _wrapper(*args, **kwargs):
-            """Issue deprecation warning and forward arguments to fun."""
-            name = fun_name if fun_name is not None else fun.__name__
-            warn_deprecated('Call to deprecated function %s. %s' % (name, msg))
-            return fun(*args, **kwargs)
-
-        return _wrapper
-
-    return _deprecated
+    pass
 
 
 def deprecated_module(msg):
     """Issue a deprecation warning for a module."""
-    warn_deprecated(msg)
+    pass
 
 
 class NeuromJSON(json.JSONEncoder):
@@ -76,13 +63,7 @@ class NeuromJSON(json.JSONEncoder):
 
     def default(self, o):  # pylint: disable=method-hidden
         """Override default method for numpy types."""
-        if isinstance(o, np.floating):
-            return float(o)
-        if isinstance(o, np.integer):
-            return int(o)
-        if isinstance(o, np.ndarray):
-            return o.tolist()
-        return json.JSONEncoder.default(self, o)
+        pass
 
 
 # pylint: disable=comparison-with-callable
@@ -142,9 +123,4 @@ def flatten(list_of_lists):
 
 def filtered_iterator(predicate, iterator_type):
     """Returns an iterator function that is filtered by the predicate."""
-
-    @wraps(iterator_type)
-    def composed(*args, **kwargs):
-        return filter(predicate, iterator_type(*args, **kwargs))
-
-    return composed
+    pass

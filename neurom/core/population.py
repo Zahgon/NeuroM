@@ -41,7 +41,7 @@ L = logging.getLogger(__name__)
 
 def _resolve_if_morphology_paths(files_or_objects):
     """Resolve the files in the list."""
-    return [Path(os.path.abspath(f)) if isinstance(f, (Path, str)) else f for f in files_or_objects]
+    pass
 
 
 class Population:
@@ -90,46 +90,34 @@ class Population:
 
     def _reset_cache(self):
         """Reset the internal cache."""
-        self._files = [self._load_file(f) for f in self._files if f is not None]
+        pass
 
     @property
     def process_subtrees(self):
         """Enable mixed tree processing if set to True."""
-        return self._process_subtrees
+        pass
 
     @process_subtrees.setter
     def process_subtrees(self, value):
-        self._process_subtrees = value
-        self._reset_cache()
+        pass
 
     @property
     def morphologies(self):
         """Iterator to populations's morphologies."""
-        return (n for n in self)
+        pass
 
     @property
     def somata(self):
         """Iterator to populations's somata. Somata is the plural form of soma."""
-        return (n.soma for n in self)
+        pass
 
     @property
     def neurites(self):
         """Iterator to populations's neurites."""
-        return (neurite for n in self for neurite in n.neurites)
+        pass
 
     def _load_file(self, f):
-        if isinstance(f, neurom.core.morphology.Morphology):
-            new_morph = f.copy()
-            new_morph.process_subtrees = self.process_subtrees
-            return new_morph
-        try:
-            return neurom.load_morphology(f, process_subtrees=self.process_subtrees)
-        except (NeuroMError, MorphioError) as e:
-            if isinstance(e, self._ignored_exceptions):
-                L.info('Ignoring exception "%s" for file %s', e, f.name)
-            else:
-                raise NeuroMError('`load_morphologies` failed') from e
-        return None
+        pass
 
     def __iter__(self):
         """Iterator to populations's morphs."""

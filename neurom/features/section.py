@@ -38,7 +38,7 @@ from neurom.morphmath import interval_lengths
 
 def section_points(section):
     """Returns the points in the section."""
-    return section.points[:, COLS.XYZ]
+    pass
 
 
 def section_path_length(section, stop_node=None):
@@ -48,7 +48,7 @@ def section_path_length(section, stop_node=None):
         section: Section object.
         stop_node: Node to stop the upstream traversal. If None, it stops when no parent is found.
     """
-    return sum(map(section_length, section.iupstream(stop_node=stop_node)))
+    pass
 
 
 def section_length(section):
@@ -58,12 +58,12 @@ def section_length(section):
 
 def section_volume(section):
     """Volume of a section."""
-    return section.volume
+    pass
 
 
 def section_area(section):
     """Surface area of a section."""
-    return section.area
+    pass
 
 
 def section_tortuosity(section):
@@ -76,8 +76,7 @@ def section_tortuosity(section):
 
     If the section contains less than 2 points, the value 1 is returned.
     """
-    pts = section.points
-    return 1 if len(pts) < 2 else mm.section_length(pts) / mm.point_dist(pts[-1], pts[0])
+    pass
 
 
 def section_end_distance(section):
@@ -88,8 +87,7 @@ def section_end_distance(section):
 
     If the section contains less than 2 points, the value 0 is returned.
     """
-    pts = section.points
-    return 0 if len(pts) < 2 else mm.point_dist(pts[-1], pts[0])
+    pass
 
 
 def branch_order(section):
@@ -100,61 +98,52 @@ def branch_order(section):
     Note:
         The first level has branch order 1.
     """
-    return sum(1 for _ in section.iupstream()) - 1
+    pass
 
 
 def taper_rate(section):
     """Taper rate from fit along a section."""
-    pts = section.points
-    path_distances = np.cumsum(interval_lengths(pts, prepend_zero=True))
-    return np.polynomial.polynomial.polyfit(path_distances, 2.0 * pts[:, COLS.R], 1)[1]
+    pass
 
 
 def number_of_segments(section):
     """Returns the number of segments within a section."""
-    return len(section.points) - 1
+    pass
 
 
 def segment_lengths(section, prepend_zero=False):
     """Returns the list of segment lengths within the section."""
-    return interval_lengths(section.points, prepend_zero=prepend_zero)
+    pass
 
 
 def segment_areas(section):
     """Returns the list of segment areas within the section."""
-    return [mm.segment_area(seg) for seg in iter_segments(section)]
+    pass
 
 
 def segment_volumes(section):
     """Returns the list of segment volumes within the section."""
-    return [mm.segment_volume(seg) for seg in iter_segments(section)]
+    pass
 
 
 def segment_mean_radii(section):
     """Returns the list of segment mean radii within the section."""
-    pts = section.points[:, COLS.R]
-    return np.divide(np.add(pts[:-1], pts[1:]), 2.0).tolist()
+    pass
 
 
 def segment_midpoints(section):
     """Returns the list of segment midpoints within the section."""
-    pts = section.points[:, COLS.XYZ]
-    return np.divide(np.add(pts[:-1], pts[1:]), 2.0).tolist()
+    pass
 
 
 def segment_midpoint_radial_distances(section, origin=None):
     """Returns the list of segment midpoint radial distances to the origin."""
-    origin = np.zeros(3, dtype=float) if origin is None else origin
-    midpoints = np.array(segment_midpoints(section))
-    return np.linalg.norm(midpoints - origin, axis=1).tolist()
+    pass
 
 
 def segment_taper_rates(section):
     """Returns the list of segment taper rates within the section."""
-    pts = section.points[:, COLS.XYZR]
-    diff = np.diff(pts, axis=0)
-    distance = np.linalg.norm(diff[:, COLS.XYZ], axis=1)
-    return np.divide(2.0 * diff[:, COLS.R], distance).tolist()
+    pass
 
 
 def section_radial_distance(section, origin):
@@ -168,13 +157,12 @@ def section_radial_distance(section, origin):
         origin: point to which distances are measured. It must have at least 3\
             components. The first 3 components are (x, y, z).
     """
-    return mm.point_dist(section.points[-1], origin)
+    pass
 
 
 def section_meander_angles(section):
     """Inter-segment opening angles in a section."""
-    p = section.points
-    return [mm.angle_3points(p[i - 1], p[i - 2], p[i]) for i in range(2, len(p))]
+    pass
 
 
 def strahler_order(section):
@@ -198,32 +186,19 @@ def strahler_order(section):
     No efforts have been invested in making it computationnaly efficient, but
     it computes acceptably fast on tested morphologies (i.e., no waiting time).
     """
-    if section.children:
-        child_orders = [strahler_order(child) for child in section.children]
-        max_so_children = max(child_orders)
-        it = iter(co == max_so_children for co in child_orders)
-        #  check if there are *two* or more children w/ the max_so_children
-        any(it)
-        if any(it):
-            return max_so_children + 1
-        return max_so_children
-    return 1
+    pass
 
 
 def locate_segment_position(section, fraction):
     """Segment ID / offset corresponding to a given fraction of section length."""
-    return mm.path_fraction_id_offset(section.points, fraction)
+    pass
 
 
 def section_mean_radius(section):
     """Compute the mean radius of a section weighted by segment lengths."""
-    radii = section.points[:, COLS.R]
-    points = section.points[:, COLS.XYZ]
-    lengths = np.linalg.norm(points[1:] - points[:-1], axis=1)
-    mean_radii = 0.5 * (radii[1:] + radii[:-1])
-    return np.sum(mean_radii * lengths) / np.sum(lengths)
+    pass
 
 
 def downstream_pathlength(section, iterator_type=Section.ipreorder):
     """Compute the total downstream length starting from a section."""
-    return sum(sec.length for sec in iterator_type(section))
+    pass

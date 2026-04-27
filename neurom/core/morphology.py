@@ -58,60 +58,45 @@ class Section:
     @property
     def id(self):
         """Returns the section ID."""
-        return self._morphio_section.id
+        pass
 
     @property
     def parent(self):
         """Returns the parent section if non root section else None."""
-        return None if self.is_root() else Section(self._morphio_section.parent)
+        pass
 
     @property
     def children(self):
         """Returns a list of child section."""
-        return [Section(child) for child in self._morphio_section.children]
+        pass
 
     def is_homogeneous_point(self):
         """A section is homogeneous if it has the same type with its children."""
-        return all(c.type == self.type for c in self.children)
+        pass
 
     def is_forking_point(self):
         """Is this section a forking point?"""
-        return len(self.children) > 1
+        pass
 
     def is_bifurcation_point(self):
         """Is tree a bifurcation point?"""
-        return len(self.children) == 2
+        pass
 
     def is_leaf(self):
         """Is tree a leaf?"""
-        return len(self.children) == 0
+        pass
 
     def is_root(self):
         """Is tree the root node?"""
-        return self._morphio_section.is_root
+        pass
 
     def ipreorder(self):
         """Depth-first pre-order iteration of tree nodes."""
-        children = deque((self,))
-        while children:
-            cur_node = children.pop()
-            children.extend(reversed(cur_node.children))
-            yield cur_node
+        pass
 
     def ipostorder(self):
         """Depth-first post-order iteration of tree nodes."""
-        children = [
-            self,
-        ]
-        seen = set()
-        while children:
-            cur_node = children[-1]
-            if cur_node not in seen:
-                seen.add(cur_node)
-                children.extend(reversed(cur_node.children))
-            else:
-                children.pop()
-                yield cur_node
+        pass
 
     def iupstream(self, stop_node=None):
         """Iterate from a tree node to the root nodes.
@@ -119,25 +104,11 @@ class Section:
         Args:
             stop_node: Node to stop the upstream traversal. If None, it stops when parent is None.
         """
-        if stop_node is None:
-
-            def stop_condition(section):
-                return section.is_root()
-
-        else:
-
-            def stop_condition(section):
-                return section.is_root() or section == stop_node
-
-        current_section = self
-        while not stop_condition(current_section):
-            yield current_section
-            current_section = current_section.parent
-        yield current_section
+        pass
 
     def ileaf(self):
         """Iterator to all leaves of a tree."""
-        return filter(Section.is_leaf, self.ipreorder())
+        pass
 
     def iforking_point(self, iter_mode=ipreorder):
         """Iterator to forking points.
@@ -145,7 +116,7 @@ class Section:
         Args:
             iter_mode: iteration mode. Default: ipreorder.
         """
-        return filter(Section.is_forking_point, iter_mode(self))
+        pass
 
     def ibifurcation_point(self, iter_mode=ipreorder):
         """Iterator to bifurcation points.
@@ -153,7 +124,7 @@ class Section:
         Args:
             iter_mode: iteration mode. Default: ipreorder.
         """
-        return filter(Section.is_bifurcation_point, iter_mode(self))
+        pass
 
     def __eq__(self, other):
         """Equal when its morphio section is equal."""
@@ -166,25 +137,22 @@ class Section:
     @property
     def segments(self):
         """The array of all segments of the neurite."""
-        return list(iter_segments(self))
+        pass
 
     @property
     def points(self):
         """Returns the section list of points the NeuroM way (points + radius)."""
-        return np.concatenate(
-            (self._morphio_section.points, self._morphio_section.diameters[:, np.newaxis] / 2.0),
-            axis=1,
-        )
+        pass
 
     @property
     def type(self):
         """Returns the section type."""
-        return NeuriteType(int(self._morphio_section.type))
+        pass
 
     @property
     def length(self):
         """Return the path length of this section."""
-        return morphmath.section_length(self.points)
+        pass
 
     @property
     def area(self):
@@ -193,7 +161,7 @@ class Section:
         The area is calculated from the segments, as defined by this
         section's points
         """
-        return sum(morphmath.segment_area(s) for s in iter_segments(self))
+        pass
 
     @property
     def volume(self):
@@ -202,7 +170,7 @@ class Section:
         The volume is calculated from the segments, as defined by this
         section's points
         """
-        return sum(morphmath.segment_volume(s) for s in iter_segments(self))
+        pass
 
     def __repr__(self):
         """Text representation."""
@@ -421,55 +389,41 @@ class Neurite:
     @property
     def process_subtrees(self):
         """Enable mixed tree processing if set to True."""
-        return self._process_subtrees
+        pass
 
     @process_subtrees.setter
     def process_subtrees(self, value):
-        self._process_subtrees = value
-        if "type" in vars(self):
-            del vars(self)["type"]
+        pass
 
     @property
     def morphio_root_node(self):
         """Returns the morphio root section."""
-        return self._root_node
+        pass
 
     @property
     def root_node(self):
         """The first section of the neurite."""
-        return Section(self.morphio_root_node)
+        pass
 
     @cached_property
     def type(self):
         """The type of the Neurite (which can be composite)."""
-        return NeuriteType(self.subtree_types)
+        pass
 
     @cached_property
     def subtree_types(self):
         """The types of the subtrees."""
-        if not self._process_subtrees:
-            return NeuriteType(self.morphio_root_node.type)
-
-        it = self.root_node.ipreorder()
-        subtree_types = [next(it).to_morphio().type]
-
-        for section in it:
-            # A subtree can start from a single branch or as a fork of the same type from a parent
-            # with different type.
-            if section.type not in (section.parent.type, subtree_types[-1]):
-                subtree_types.append(section.to_morphio().type)
-
-        return subtree_types
+        pass
 
     @property
     def sections(self):
         """The array of all sections."""
-        return list(iter_sections(self))
+        pass
 
     @property
     def segments(self):
         """The array of all segments of the neurite."""
-        return list(iter_segments(self))
+        pass
 
     @property
     def points(self):
@@ -477,11 +431,7 @@ class Neurite:
 
         Note: Duplicate points at section bifurcations are removed
         """
-        # Neurite first point must be added manually
-        _ptr = [self.root_node.points[0][COLS.XYZR]]
-        for s in iter_sections(self):
-            _ptr.append(s.points[1:, COLS.XYZR])
-        return np.vstack(_ptr)
+        pass
 
     @property
     def length(self):
@@ -489,10 +439,7 @@ class Neurite:
 
         The length is defined as the sum of lengths of the sections.
         """
-        # pylint: disable=import-outside-toplevel
-        from neurom.features.neurite import total_length
-
-        return total_length(self)
+        pass
 
     @property
     def area(self):
@@ -500,10 +447,7 @@ class Neurite:
 
         The area is defined as the sum of area of the sections.
         """
-        # pylint: disable=import-outside-toplevel
-        from neurom.features.neurite import total_area
-
-        return total_area(self)
+        pass
 
     @property
     def volume(self):
@@ -511,14 +455,11 @@ class Neurite:
 
         The volume is defined as the sum of volumes of the sections.
         """
-        # pylint: disable=import-outside-toplevel
-        from neurom.features.neurite import total_volume
-
-        return total_volume(self)
+        pass
 
     def is_heterogeneous(self) -> bool:
         """Returns true if the neurite consists of more that one section types."""
-        return self.morphio_root_node.is_heterogeneous()
+        pass
 
     def __eq__(self, other):
         """If root node ids and types are equal."""
@@ -572,10 +513,7 @@ class Morphology:
     @property
     def neurites(self):
         """The list of neurites."""
-        return [
-            Neurite(root_section, process_subtrees=self.process_subtrees)
-            for root_section in self._morphio_morph.root_sections
-        ]
+        pass
 
     def section(self, section_id):
         """Returns the section with the given id."""
@@ -584,17 +522,17 @@ class Morphology:
     @property
     def sections(self):
         """The array of all sections, excluding the soma."""
-        return list(iter_sections(self))
+        pass
 
     @property
     def segments(self):
         """The array of all segments of the sections."""
-        return list(iter_segments(self))
+        pass
 
     @property
     def points(self):
         """Returns the list of points."""
-        return np.concatenate([section.points for section in iter_sections(self)])
+        pass
 
     def transform(self, trans):
         """Return a copy of this morphology with a 3D transformation applied."""

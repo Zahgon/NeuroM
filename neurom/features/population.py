@@ -73,28 +73,4 @@ def sholl_frequency(morphs, neurite_type=NeuriteType.all, step_size=10, bins=Non
         tested, so a neurite that bends back on itself, and crosses the same Sholl radius will
         get counted as having crossed multiple times.
     """
-    neurite_filter = is_type(neurite_type)
-
-    if bins is None:
-        section_iterator = partial(
-            iter_sections, neurite_filter=neurite_filter, section_filter=neurite_filter
-        )
-
-        max_radius_per_section = [
-            np.max(np.linalg.norm(section.points[:, COLS.XYZ] - morph.soma.center, axis=1))
-            for morph in map(_assert_soma_center, morphs)
-            for section in section_iterator(morph)
-        ]
-
-        if not max_radius_per_section:
-            return []
-
-        min_soma_edge = min(n.soma.radius for n in morphs)
-
-        bins = np.arange(min_soma_edge, min_soma_edge + max(max_radius_per_section), step_size)
-
-    def _sholl_crossings(morph):
-        _assert_soma_center(morph)
-        return mf.sholl_crossings(morph, neurite_type, morph.soma.center, bins)
-
-    return np.array([_sholl_crossings(m) for m in morphs]).sum(axis=0).tolist()
+    pass

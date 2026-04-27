@@ -49,17 +49,7 @@ def is_monotonic(neurite, tol):
     Returns:
         True if neurite monotonic
     """
-    for node in iter_sections(neurite):
-        # check that points in section satisfy monotonicity
-        sec = node.points
-        for point_id in range(len(sec) - 1):
-            if sec[point_id + 1][COLS.R] > sec[point_id][COLS.R] + tol:
-                return False
-        # Check that section boundary points satisfy monotonicity
-        if node.parent is not None and sec[0][COLS.R] > node.parent.points[-1][COLS.R] + tol:
-            return False
-
-    return True
+    pass
 
 
 def is_flat(neurite, tol, method='tolerance'):
@@ -116,7 +106,7 @@ def back_tracking_segments(neurite):  # pylint: disable=too-many-locals
 
     def is_not_zero_seg(seg):
         """Returns True if segment has zero length."""
-        return not np.allclose(coords(seg[0]), coords(seg[1]))
+        pass
 
     def is_in_the_same_verse(seg1, seg2):
         """Checks if the vectors face the same direction.
@@ -200,10 +190,7 @@ def is_back_tracking(neurite):
             1. A segment endpoint falls back and overlaps with a previous segment's point
             2. The geometry of a segment overlaps with a previous one in the section
     """
-    for _i in back_tracking_segments(neurite):
-        # If one segment is found then the neurite is back tracking
-        return True
-    return False
+    pass
 
 
 def overlapping_points(neurite, tolerance=None):
@@ -258,10 +245,7 @@ def has_overlapping_points(neurite, tolerance=None):
     Returns:
         True if two points of the neurite are overlapping.
     """
-    for _i in overlapping_points(neurite, tolerance=tolerance):
-        # If one overlapping point is found then the neurite is overlapping
-        return True
-    return False
+    pass
 
 
 def get_flat_neurites(morph, tol=0.1, method='ratio'):
@@ -289,7 +273,7 @@ def get_nonmonotonic_neurites(morph, tol=1e-6):
     Returns:
         list of neurites that do not satisfy monotonicity test
     """
-    return [n for n in morph.neurites if not is_monotonic(n, tol)]
+    pass
 
 
 def get_back_tracking_neurites(morph):
@@ -305,7 +289,7 @@ def get_back_tracking_neurites(morph):
     Returns:
         List of morphologies with backtracks
     """
-    return [n for n in morph.neurites if is_back_tracking(n)]
+    pass
 
 
 def get_overlapping_point_neurites(morph, tolerance=0):
@@ -317,4 +301,4 @@ def get_overlapping_point_neurites(morph, tolerance=0):
     Returns:
         List of morphologies with backtracks
     """
-    return [n for n in morph.neurites if has_overlapping_points(n, tolerance=tolerance)]
+    pass

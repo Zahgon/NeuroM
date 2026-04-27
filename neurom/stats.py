@@ -51,12 +51,7 @@ class StatTests(Enum):
 
 def get_test(stest):
     """Returns the correct stat test."""
-    sts = {StatTests.ks: 'ks_2samp', StatTests.wilcoxon: 'wilcoxon', StatTests.ttest: 'ttest_ind'}
-
-    if stest in sts:
-        return sts[stest]
-
-    raise TypeError('Statistical test not recognized. Choose from ks, wilcoxon, ttest.')
+    pass
 
 
 def fit_results_to_dict(fit_results, min_bound=None, max_bound=None):
@@ -76,22 +71,7 @@ def fit_results_to_dict(fit_results, min_bound=None, max_bound=None):
     Note:
         Supported fit types: 'norm', 'expon', 'uniform'
     """
-    type_map = {'norm': 'normal', 'expon': 'exponential', 'uniform': 'uniform'}
-    param_map = {
-        'uniform': lambda p: [('min', p[0]), ('max', p[0] + p[1])],
-        'norm': lambda p: [('mu', p[0]), ('sigma', p[1])],
-        'expon': lambda p: [('lambda', 1.0 / p[1])],
-    }
-
-    d = OrderedDict({'type': type_map[fit_results.type]})
-    d.update(param_map[fit_results.type](fit_results.params))
-
-    if min_bound is not None and 'min' not in d:
-        d['min'] = min_bound
-    if max_bound is not None and 'max' not in d:
-        d['max'] = max_bound
-
-    return d
+    pass
 
 
 def fit(data, distribution='norm'):
@@ -109,8 +89,7 @@ def fit(data, distribution='norm'):
     Note:
         Uses Kolmogorov-Smirnov test to estimate distance and p-value.
     """
-    params = getattr(_st, distribution).fit(data)
-    return FitResults(params, _st.kstest(data, distribution, params), distribution)
+    pass
 
 
 def optimal_distribution(data, distr_to_check=('norm', 'expon', 'uniform')):
@@ -129,8 +108,7 @@ def optimal_distribution(data, distr_to_check=('norm', 'expon', 'uniform')):
     Note:
         Uses Kolmogorov-Smirnov test to estimate distance and p-value.
     """
-    fit_results = [fit(data, d) for d in distr_to_check]
-    return min(fit_results, key=lambda fit: fit.errs[0])
+    pass
 
 
 def scalar_stats(data, functions=('min', 'max', 'mean', 'std')):
@@ -146,11 +124,7 @@ def scalar_stats(data, functions=('min', 'max', 'mean', 'std')):
         Dictionary with the name of the function as key and the result
         as the respective value
     """
-    stats = {}
-    for func in functions:
-        stats[func] = getattr(np, func)(data)
-
-    return stats
+    pass
 
 
 def compare_two(data1, data2, test=StatTests.ks):
@@ -175,10 +149,7 @@ def compare_two(data1, data2, test=StatTests.ks):
             Small numbers define high probability the data come from\
             same dataset.
     """
-    results = getattr(_st, get_test(test))(data1, data2)
-    Stats = namedtuple('Stats', ['dist', 'pvalue'])
-
-    return Stats(*results)
+    pass
 
 
 def total_score(paired_dats, p=2, test=StatTests.ks):
@@ -202,5 +173,4 @@ def total_score(paired_dats, p=2, test=StatTests.ks):
         A float corresponding to the p-norm of the distances that have
         been calculated. 0 corresponds to high similarity while 1 to low.
     """
-    scores = np.array([compare_two(fL1, fL2, test=test).dist for fL1, fL2 in paired_dats])
-    return np.linalg.norm(scores, p)
+    pass

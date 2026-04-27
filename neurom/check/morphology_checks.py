@@ -46,7 +46,7 @@ from neurom.utils import flatten
 
 def _read_neurite_type(neurite):
     """Simply read the stored neurite type."""
-    return neurite.type
+    pass
 
 
 def has_axon(morph, treefun=_read_neurite_type):
@@ -59,7 +59,7 @@ def has_axon(morph, treefun=_read_neurite_type):
     Returns:
         CheckResult with result
     """
-    return CheckResult(NeuriteType.axon in (treefun(n) for n in morph.neurites))
+    pass
 
 
 def has_apical_dendrite(morph, min_number=1, treefun=_read_neurite_type):
@@ -73,8 +73,7 @@ def has_apical_dendrite(morph, min_number=1, treefun=_read_neurite_type):
     Returns:
         CheckResult with result
     """
-    types = [treefun(n) for n in morph.neurites]
-    return CheckResult(types.count(NeuriteType.apical_dendrite) >= min_number)
+    pass
 
 
 def has_basal_dendrite(morph, min_number=1, treefun=_read_neurite_type):
@@ -88,8 +87,7 @@ def has_basal_dendrite(morph, min_number=1, treefun=_read_neurite_type):
     Returns:
         CheckResult with result
     """
-    types = [treefun(n) for n in morph.neurites]
-    return CheckResult(types.count(NeuriteType.basal_dendrite) >= min_number)
+    pass
 
 
 def has_no_flat_neurites(morph, tol=0.1, method='ratio'):
@@ -104,7 +102,7 @@ def has_no_flat_neurites(morph, tol=0.1, method='ratio'):
     Returns:
         CheckResult with result
     """
-    return CheckResult(len(get_flat_neurites(morph, tol, method)) == 0)
+    pass
 
 
 def has_all_nonzero_segment_lengths(morph, threshold=0.0):
@@ -118,14 +116,7 @@ def has_all_nonzero_segment_lengths(morph, threshold=0.0):
         CheckResult with result including list of (section_id, segment_id)
         of zero length segments
     """
-    bad_ids = []
-    for sec in iter_sections(morph):
-        p = sec.points
-        for i, s in enumerate(zip(p[:-1], p[1:])):
-            if segment_length(s) <= threshold:
-                bad_ids.append((sec.id, i))
-
-    return CheckResult(len(bad_ids) == 0, bad_ids)
+    pass
 
 
 def has_all_nonzero_section_lengths(morph, threshold=0.0):
@@ -138,9 +129,7 @@ def has_all_nonzero_section_lengths(morph, threshold=0.0):
     Returns:
         CheckResult with result including list of ids of bad sections
     """
-    bad_ids = [s.id for s in iter_sections(morph.neurites) if section_length(s.points) <= threshold]
-
-    return CheckResult(len(bad_ids) == 0, bad_ids)
+    pass
 
 
 def has_all_nonzero_neurite_radii(morph, threshold=0.0):
@@ -154,16 +143,7 @@ def has_all_nonzero_neurite_radii(morph, threshold=0.0):
         CheckResult with result including list of (section ID, point ID) pairs
         of zero-radius points
     """
-    bad_ids = []
-    seen_ids = set()
-    for s in iter_sections(morph):
-        for i, p in enumerate(s.points):
-            info = (s.id, i)
-            if p[COLS.R] <= threshold and info not in seen_ids:
-                seen_ids.add(info)
-                bad_ids.append(info)
-
-    return CheckResult(len(bad_ids) == 0, bad_ids)
+    pass
 
 
 def has_nonzero_soma_radius(morph, threshold=0.0):
@@ -176,7 +156,7 @@ def has_nonzero_soma_radius(morph, threshold=0.0):
     Returns:
         CheckResult with result
     """
-    return CheckResult(morph.soma.radius > threshold)
+    pass
 
 
 def has_no_jumps(morph, max_distance=30.0, axis='z'):
@@ -190,20 +170,7 @@ def has_no_jumps(morph, max_distance=30.0, axis='z'):
     Returns:
         CheckResult with result list of ids of bad sections
     """
-    bad_ids = []
-    axis = {
-        'x': COLS.X,
-        'y': COLS.Y,
-        'z': COLS.Z,
-    }[axis.lower()]
-    for neurite in iter_neurites(morph):
-        section_segment = (
-            (sec, seg) for sec in iter_sections(neurite) for seg in iter_segments(sec)
-        )
-        for sec, (p0, p1) in islice(section_segment, 1, None):  # Skip neurite root segment
-            if max_distance < abs(p0[axis] - p1[axis]):
-                bad_ids.append((sec.id, [p0, p1]))
-    return CheckResult(len(bad_ids) == 0, bad_ids)
+    pass
 
 
 def has_no_root_node_jumps(morph, radius_multiplier=2):
@@ -212,13 +179,7 @@ def has_no_root_node_jumps(morph, radius_multiplier=2):
     Their first point not should not be further than `radius_multiplier * soma radius` from the
     soma center
     """
-    bad_ids = []
-    for neurite in iter_neurites(morph):
-        p0 = neurite.root_node.points[0, COLS.XYZ]
-        distance = np.linalg.norm(p0 - morph.soma.center)
-        if distance > radius_multiplier * morph.soma.radius:
-            bad_ids.append((neurite.root_node.id, [p0]))
-    return CheckResult(len(bad_ids) == 0, bad_ids)
+    pass
 
 
 def has_no_fat_ends(morph, multiple_of_mean=2.0, final_point_count=5):
@@ -238,14 +199,7 @@ def has_no_fat_ends(morph, multiple_of_mean=2.0, final_point_count=5):
         by a factor of `multiple_of_mean` than the mean of the points in
         `final_point_count`
     """
-    bad_ids = []
-    for leaf in iter_sections(morph.neurites, iterator_type=Section.ileaf):
-        mean_radius = np.mean(leaf.points[1:][-final_point_count:, COLS.R])
-
-        if mean_radius * multiple_of_mean <= leaf.points[-1, COLS.R]:
-            bad_ids.append((leaf.id, leaf.points[-1:]))
-
-    return CheckResult(len(bad_ids) == 0, bad_ids)
+    pass
 
 
 def has_no_narrow_start(morph, frac=0.9):
@@ -281,36 +235,7 @@ def has_no_dangling_branch(morph):
     Returns:
         CheckResult with a list of all first segments of dangling neurites
     """
-    if len(morph.soma.points) == 0:
-        raise NeuroMError("Can't check for dangling neurites if there is no soma")
-    soma_center = morph.soma.points[:, COLS.XYZ].mean(axis=0)
-    recentered_soma = morph.soma.points[:, COLS.XYZ] - soma_center
-    radius = np.linalg.norm(recentered_soma, axis=1)
-    soma_max_radius = radius.max()
-
-    dendritic_points = np.array(
-        list(flatten(n.points for n in iter_neurites(morph) if n.type != NeuriteType.axon))
-    )
-
-    def is_dangling(neurite):
-        """Is the neurite dangling?"""
-        starting_point = neurite.points[0][COLS.XYZ]
-
-        if np.linalg.norm(starting_point - soma_center) - soma_max_radius <= 12.0:
-            return False
-
-        if neurite.type != NeuriteType.axon:
-            return True
-
-        distance_to_dendrites = np.linalg.norm(
-            dendritic_points[:, COLS.XYZ] - starting_point, axis=1
-        )
-        return np.all(distance_to_dendrites >= 2 * dendritic_points[:, COLS.R] + 2)
-
-    bad_ids = [
-        (n.root_node.id, [n.root_node.points[0]]) for n in iter_neurites(morph) if is_dangling(n)
-    ]
-    return CheckResult(len(bad_ids) == 0, bad_ids)
+    pass
 
 
 def has_no_narrow_neurite_section(
@@ -328,58 +253,27 @@ def has_no_narrow_neurite_section(
     Returns:
         CheckResult with result. `result.info` contains the narrow section ids and their first point
     """
-    considered_sections = (
-        sec
-        for sec in iter_sections(morph, neurite_filter=neurite_filter)
-        if sec.length > considered_section_min_length
-    )
-
-    def narrow_section(section):
-        """Select narrow sections."""
-        return section.points[:, COLS.R].mean() < radius_threshold
-
-    bad_ids = [
-        (section.id, section.points[np.newaxis, 1])
-        for section in considered_sections
-        if narrow_section(section)
-    ]
-    return CheckResult(len(bad_ids) == 0, bad_ids)
+    pass
 
 
 def has_multifurcation(morph):
     """Check if a section has more than 3 children."""
-    bad_ids = [
-        (section.id, section.points[np.newaxis, -1])
-        for section in iter_sections(morph)
-        if len(section.children) > 3
-    ]
-    return CheckResult(len(bad_ids) == 0, bad_ids)
+    pass
 
 
 def has_unifurcation(neuron):
     """Check if a section has 1 child."""
-    bad_ids = [
-        (section.id, section.points[np.newaxis, -1])
-        for section in iter_sections(neuron)
-        if len(section.children) == 1
-    ]
-    return CheckResult(len(bad_ids) == 0, bad_ids)
+    pass
 
 
 def has_no_single_children(morph):
     """Check if the morphology has sections with only one child section."""
-    bad_ids = [section.id for section in iter_sections(morph) if len(section.children) == 1]
-    return CheckResult(len(bad_ids) == 0, bad_ids)
+    pass
 
 
 def has_no_back_tracking(morph):
     """Check if the morphology has sections with back-tracks."""
-    bad_ids = [
-        (i, morph.section(i[0]).points[:, COLS.XYZ][np.newaxis, i[1]])
-        for neurite in iter_neurites(morph)
-        for i in back_tracking_segments(neurite)
-    ]
-    return CheckResult(len(bad_ids) == 0, bad_ids)
+    pass
 
 
 def has_no_overlapping_point(morph, tolerance=None):
@@ -389,9 +283,4 @@ def has_no_overlapping_point(morph, tolerance=None):
         CheckResult with result. `result.info` contains a tuple with the two overlapping section ids
         and a list containing only the first overlapping points.
     """
-    bad_ids = [
-        (i[:2], np.atleast_2d(i[2]))
-        for neurite in iter_neurites(morph)
-        for i in overlapping_points(neurite, tolerance=tolerance)
-    ]
-    return CheckResult(len(bad_ids) == 0, bad_ids)
+    pass

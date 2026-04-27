@@ -60,13 +60,7 @@ def vector(p1, p2):
 
 def linear_interpolate(p1, p2, fraction):
     """Returns the point p satisfying: p1 + fraction * (p2 - p1)."""
-    return np.array(
-        (
-            p1[0] + fraction * (p2[0] - p1[0]),
-            p1[1] + fraction * (p2[1] - p1[1]),
-            p1[2] + fraction * (p2[2] - p1[2]),
-        )
-    )
+    pass
 
 
 def interpolate_radius(r1, r2, fraction):
@@ -89,12 +83,7 @@ def interpolate_radius(r1, r2, fraction):
 
     Note: The fraction is assumed from point P1, not from point P2.
     """
-
-    def f(a, b, c):
-        """Returns the length of the interpolated radius calculated using similar triangles."""
-        return a + c * (b - a)
-
-    return f(r2, r1, 1.0 - fraction) if r1 > r2 else f(r1, r2, fraction)
+    pass
 
 
 def interval_lengths(points, prepend_zero=False):
@@ -126,17 +115,7 @@ def path_fraction_id_offset(points, fraction, relative_offset=False):
     Returns:
         (segment ID, segment offset) pair.
     """
-    if not 0.0 <= fraction <= 1.0:
-        raise ValueError("Invalid fraction: %.3f" % fraction)
-    lengths = interval_lengths(points)
-    cum_lengths = np.cumsum(lengths)
-    offset = cum_lengths[-1] * fraction
-    seg_id = np.argmin(cum_lengths < offset)
-    if seg_id > 0:
-        offset -= cum_lengths[seg_id - 1]
-    if relative_offset:
-        offset /= lengths[seg_id]
-    return seg_id, offset
+    pass
 
 
 def path_fraction_point(points, fraction):
@@ -154,8 +133,7 @@ def path_fraction_point(points, fraction):
     Returns:
         The 3D coordinates of the aforementioned point
     """
-    seg_id, offset = path_fraction_id_offset(points, fraction, relative_offset=True)
-    return linear_interpolate(points[seg_id], points[seg_id + 1], offset)
+    pass
 
 
 def scalar_projection(v1, v2):
@@ -195,8 +173,7 @@ def dist_point_line(p, l1, l2):
         l2: iterable
             indices 0, 1, 2 correspond to cartesian coordinates
     """
-    cross_prod = np.cross(l2 - l1, p - l1)
-    return np.linalg.norm(cross_prod) / np.linalg.norm(l2 - l1)
+    pass
 
 
 def point_dist2(p1, p2):
@@ -237,9 +214,7 @@ def angle_3points(p0, p1, p2):
         Angle in radians between (p1-p0) and (p2-p0).
         0.0 if p0==p1 or p0==p2.
     """
-    vec1 = vector(p1, p0)
-    vec2 = vector(p2, p0)
-    return math.atan2(np.linalg.norm(np.cross(vec1, vec2)), np.dot(vec1, vec2))
+    pass
 
 
 def angle_between_vectors(p1, p2):
@@ -248,32 +223,22 @@ def angle_between_vectors(p1, p2):
     Normalizes the input vectors and computes the relative angle
     between them.
     """
-    if np.equal(p1, p2).all():
-        return 0.0
-    v1 = p1 / np.linalg.norm(p1)
-    v2 = p2 / np.linalg.norm(p2)
-    return np.arccos(np.clip(np.dot(v1, v2), -1.0, 1.0))
+    pass
 
 
 def angle_between_projections(p1, p2):
     """Angle between the projections p1 and p2 (2d vectors)."""
-    ang1 = np.arctan2(*p1[::-1])
-    ang2 = np.arctan2(*p2[::-1])
-    return ang1 - ang2
+    pass
 
 
 def elevation_from_vector(vec):
     """Return the elevation of a vector."""
-    norm_vector = np.linalg.norm(vec)
-
-    if norm_vector >= np.finfo(type(norm_vector)).eps:
-        return np.arcsin(np.clip(vec[COLS.Y] / norm_vector, -1.0, 1.0))
-    raise ValueError("Norm of vector between soma center and section is almost zero.")
+    pass
 
 
 def azimuth_from_vector(vec):
     """Return the azimuth of a vector."""
-    return np.arctan2(vec[COLS.Z], vec[COLS.X])
+    pass
 
 
 def spherical_from_vector(vec):
@@ -287,13 +252,7 @@ def spherical_from_vector(vec):
 
     .. warning:: This frame is not the usual spherical frame (see :ref:`spherical_coordinates`).
     """
-    # Azimuth is in [-pi, pi]
-    azimuth = azimuth_from_vector(vec)
-
-    # Elevation is in [-pi/2, pi/2]
-    elevation = elevation_from_vector(vec)
-
-    return np.array([elevation, azimuth])
+    pass
 
 
 def vector_from_spherical(elevation, azimuth, radius=1.0):
@@ -301,34 +260,27 @@ def vector_from_spherical(elevation, azimuth, radius=1.0):
 
     .. warning:: The frame is not the usual spherical frame (see :ref:`spherical_coordinates`).
     """
-    x = np.cos(elevation) * np.cos(azimuth)
-    y = np.sin(elevation)
-    z = np.cos(elevation) * np.sin(azimuth)
-
-    return radius * np.array([x, y, z])
+    pass
 
 
 def angles_to_pi_interval(angles, scale=1.0):
     """Convert any angles into the ]-scale * pi, scale * pi] interval."""
-    mod_angle = np.fmod(angles, 2.0 * scale * np.pi)
-    mod_angle = np.where(mod_angle <= -scale * np.pi, mod_angle + 2 * scale * np.pi, mod_angle)
-    mod_angle = np.where(mod_angle > scale * np.pi, mod_angle - 2 * scale * np.pi, mod_angle)
-    return mod_angle
+    pass
 
 
 def polygon_diameter(points):
     """Compute the maximun euclidian distance between any two points in a list of points."""
-    return max(point_dist(p0, p1) for (p0, p1) in combinations(points, 2))
+    pass
 
 
 def average_points_dist(p0, p_list):
     """Computes the average distance between a list of points and a given point p0."""
-    return np.mean(list(point_dist(p0, p1) for p1 in p_list))
+    pass
 
 
 def path_distance(points):
     """Compute the path distance from given set of points."""
-    return interval_lengths(points).sum()
+    pass
 
 
 def segment_length(seg):
@@ -344,7 +296,7 @@ def segment_length2(seg):
 
     Returns: Square of Euclidian distance between centres of points in seg
     """
-    return point_dist2(seg[0], seg[1])
+    pass
 
 
 def segment_radius(seg):
@@ -360,7 +312,7 @@ def segment_x_coordinate(seg):
 
     Returns: arithmetic mean of the x coordinates of the points in seg
     """
-    return (seg[0][COLS.X] + seg[1][COLS.X]) / 2.0
+    pass
 
 
 def segment_y_coordinate(seg):
@@ -368,7 +320,7 @@ def segment_y_coordinate(seg):
 
     Returns: arithmetic mean of the y coordinates of the points in seg
     """
-    return (seg[0][COLS.Y] + seg[1][COLS.Y]) / 2.0
+    pass
 
 
 def segment_z_coordinate(seg):
@@ -376,7 +328,7 @@ def segment_z_coordinate(seg):
 
     Returns: arithmetic mean of the z coordinates of the points in seg
     """
-    return (seg[0][COLS.Z] + seg[1][COLS.Z]) / 2.0
+    pass
 
 
 def segment_radial_dist(seg, pos):
@@ -390,7 +342,7 @@ def segment_radial_dist(seg, pos):
         pos: origin to which distances are measured.
             It must have at lease 3 components. The first 3 components are (x, y, z).
     """
-    return point_dist(pos, np.divide(np.add(seg[0], seg[1]), 2.0))
+    pass
 
 
 def segment_area(seg):
@@ -399,10 +351,7 @@ def segment_area(seg):
     Approximated as a conical frustum. Does not include the surface area
     of the bounding circles.
     """
-    r0 = seg[0][COLS.R]
-    r1 = seg[1][COLS.R]
-    h2 = point_dist2(seg[0], seg[1])
-    return math.pi * (r0 + r1) * math.sqrt((r0 - r1) ** 2 + h2)
+    pass
 
 
 def segment_volume(seg):
@@ -410,10 +359,7 @@ def segment_volume(seg):
 
     Approximated as a conical frustum.
     """
-    r0 = seg[0][COLS.R]
-    r1 = seg[1][COLS.R]
-    h = point_dist(seg[0], seg[1])
-    return math.pi * h * ((r0 * r0) + (r0 * r1) + (r1 * r1)) / 3.0
+    pass
 
 
 def taper_rate(p0, p1):
@@ -427,7 +373,7 @@ def taper_rate(p0, p1):
         the diameters of p0 and p1 divided by the euclidian distance
         between them.
     """
-    return 2 * abs(p0[COLS.R] - p1[COLS.R]) / point_dist(p0, p1)
+    pass
 
 
 def segment_taper_rate(seg):
@@ -438,7 +384,7 @@ def segment_taper_rate(seg):
         the diameters of the segment's two points divided by the euclidian
         distance between them.
     """
-    return taper_rate(seg[0], seg[1])
+    pass
 
 
 def pca(points):
@@ -455,7 +401,7 @@ def pca(points):
 
 def sphere_area(r):
     """Compute the area of a sphere with radius r."""
-    return 4.0 * math.pi * r**2
+    pass
 
 
 # Useful alias for path_distance
@@ -516,8 +462,7 @@ def convex_hull(points):
 
 def aspect_ratio(points):
     """Computes the min/max ratio of the principal direction extents."""
-    extents = principal_direction_extent(points)
-    return float(extents.min() / extents.max())
+    pass
 
 
 def circularity(points):
@@ -526,8 +471,7 @@ def circularity(points):
     Note: For 2D points, ConvexHull.volume corresponds to its area and ConvexHull.area
         to its perimeter.
     """
-    hull = convex_hull(points)
-    return 4.0 * np.pi * hull.volume / hull.area**2
+    pass
 
 
 def shape_factor(points):
@@ -537,9 +481,4 @@ def shape_factor(points):
 
     Note: For 2D points, ConvexHull.volume corresponds to its area.
     """
-    hull = convex_hull(points)
-    hull_points = points[hull.vertices]
-
-    max_pairwise_distance = np.max(cdist(hull_points, hull_points))
-
-    return hull.volume / max_pairwise_distance**2
+    pass

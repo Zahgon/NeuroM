@@ -37,10 +37,7 @@ def check_wrapper(fun):
     @wraps(fun)
     def _wrapper(*args, **kwargs):
         """Sets the title property of the result of running a checker."""
-        title = fun.__name__.replace('_', ' ').capitalize()
-        result = fun(*args, **kwargs)
-        result.title = title
-        return result
+        pass
 
     return _wrapper
 

@@ -48,7 +48,7 @@ L = logging.getLogger(__name__)
 
 def _is_morphology_file(filepath):
     """Check if `filepath` is a file with one of morphology file extensions."""
-    return filepath.is_file() and filepath.suffix.lower() in {'.swc', '.h5', '.asc'}
+    pass
 
 
 class MorphLoader:

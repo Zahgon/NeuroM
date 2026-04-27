@@ -62,33 +62,7 @@ def cli(verbose):
 )
 def view(input_file, is_3d, plane, backend, realistic_diameters):
     """CLI interface to draw morphologies."""
-    # pylint: disable=import-outside-toplevel
-    is_matplotlib = backend == 'matplotlib'
-    if is_matplotlib:
-        if is_3d:
-            _, ax = matplotlib_utils.get_figure(params={'projection': '3d'})
-            plot = partial(matplotlib_impl.plot_morph3d, ax=ax)
-        else:
-            _, ax = matplotlib_utils.get_figure()
-            plot = partial(
-                matplotlib_impl.plot_morph,
-                ax=ax,
-                plane=plane,
-                realistic_diameters=realistic_diameters,
-            )
-    else:
-        from neurom.view import plotly_impl
-
-        if is_3d:
-            plot = plotly_impl.plot_morph3d
-        else:
-            plot = partial(plotly_impl.plot_morph, plane=plane)
-
-    plot(load_morphology(input_file))
-    if is_matplotlib:
-        if not is_3d:
-            plt.axis('equal')
-        plt.show()
+    pass
 
 
 @cli.command(
@@ -140,9 +114,7 @@ def view(input_file, is_3d, plane, backend, realistic_diameters):
 )
 def stats(datapath, config, output, full_config, as_population, ignored_exceptions, use_subtrees):
     """Cli for apps/morph_stats."""
-    morph_stats.main(
-        datapath, config, output, full_config, as_population, ignored_exceptions, use_subtrees
-    )
+    pass
 
 
 @cli.command(

@@ -60,13 +60,12 @@ class Soma:
     @property
     def center(self):
         """Obtain the center from the first stored point."""
-        return get_center(self)
+        pass
 
     @property
     def radius(self):
         """Return radius of soma."""
-        # this radius is used only for `volume` method, please avoid using it for anything else.
-        return get_radius(self)
+        pass
 
     def iter(self):
         """Iterator to soma contents."""
@@ -75,23 +74,21 @@ class Soma:
     @property
     def points(self):
         """Get the set of (x, y, z, r) points this soma."""
-        return np.concatenate(
-            (self._morphio_soma.points, self._morphio_soma.diameters[:, np.newaxis] / 2.0), axis=1
-        )
+        pass
 
     @property
     def area(self):
         """Calculate soma area."""
-        return get_area(self)
+        pass
 
     @property
     def volume(self):
         """Calculate soma volume."""
-        return get_volume(self)
+        pass
 
     def overlaps(self, points, exclude_boundary=False):
         """Check that the given points are located inside the soma."""
-        return check_overlaps(self, points, exclude_boundary=exclude_boundary)
+        pass
 
 
 class SomaSinglePoint(Soma):
@@ -209,286 +206,126 @@ class SomaSimpleContour(Soma):
 
 def _morphio_soma(soma):
     """Return morphio soma."""
-    if isinstance(soma, Soma):
-        return soma.to_morphio()
-    if isinstance(soma, (morphio.Soma, morphio.mut.Soma)):
-        return soma
-    raise TypeError(f"Unknown soma type {type(soma)}")
+    pass
 
 
 def _dispatch_soma_functions(soma, dispatch_mapping, **kwargs):
-    morphio_soma = _morphio_soma(soma)
-    soma_algo = dispatch_mapping[morphio_soma.type]
-    return soma_algo(morphio_soma, **kwargs)
+    pass
 
 
 def get_center(soma):
     """Calculate soma center."""
-    dispatch_mapping = {
-        SomaType.SOMA_UNDEFINED: _first_point_or_none,
-        SomaType.SOMA_SINGLE_POINT: _first_point,
-        SomaType.SOMA_CYLINDERS: _first_point,
-        SomaType.SOMA_NEUROMORPHO_THREE_POINT_CYLINDERS: _first_point,
-        SomaType.SOMA_SIMPLE_CONTOUR: _centroid,
-    }
-    return _dispatch_soma_functions(soma, dispatch_mapping)
+    pass
 
 
 def _first_point(morphio_soma):
     """Return the first point."""
-    return morphio_soma.points[0]
+    pass
 
 
 def _first_point_or_none(morphio_soma):
     """Return first point if there is at least one point or None otherwise."""
-    points = morphio_soma.points
-    return points[0] if len(points) > 0 else None
+    pass
 
 
 def _centroid(morphio_soma):
     """Return the centroid of the soma points."""
-    return np.mean(morphio_soma.points, axis=0)
+    pass
 
 
 def get_radius(soma):
     """Calculate soma radius."""
-    dispatch_mapping = {
-        SomaType.SOMA_UNDEFINED: lambda _: 0,
-        SomaType.SOMA_SINGLE_POINT: _soma_single_point_radius,
-        SomaType.SOMA_CYLINDERS: _soma_cylinders_radius,
-        SomaType.SOMA_NEUROMORPHO_THREE_POINT_CYLINDERS: _soma_three_point_cylinders_radius,
-        SomaType.SOMA_SIMPLE_CONTOUR: _soma_simple_contour_radius,
-    }
-    return _dispatch_soma_functions(soma, dispatch_mapping)
+    pass
 
 
 def _soma_single_point_radius(morphio_soma):
     """Return first radius."""
-    return 0.5 * morphio_soma.diameters[0]
+    pass
 
 
 def _soma_cylinders_radius(morphio_soma):
     """Calculate radius calculated from the cylinder area."""
-    points = np.concatenate(
-        (morphio_soma.points, 0.5 * morphio_soma.diameters[:, np.newaxis]),
-        axis=1,
-    )
-    area = sum(morphmath.segment_area((p0, p1)) for p0, p1 in zip(points, points[1:]))
-    return math.sqrt(area / (4.0 * math.pi))
+    pass
 
 
 def _soma_three_point_cylinders_radius(morphio_soma):
     """Calculate three-point-cylinder radius."""
-    return math.sqrt(get_area(morphio_soma) / (4.0 * math.pi))
+    pass
 
 
 def _soma_simple_contour_radius(morphio_soma):
     """Calculate average contour distance from center of soma."""
-    return morphmath.average_points_dist(get_center(morphio_soma), morphio_soma.points)
+    pass
 
 
 def get_area(soma):
     """Calculate soma area."""
-    dispatch_mapping = {
-        SomaType.SOMA_UNDEFINED: _soma_undefined_area,
-        SomaType.SOMA_SINGLE_POINT: _soma_single_point_area,
-        SomaType.SOMA_CYLINDERS: _soma_cylinders_area,
-        SomaType.SOMA_NEUROMORPHO_THREE_POINT_CYLINDERS: _soma_three_point_cylinders_area,
-        SomaType.SOMA_SIMPLE_CONTOUR: _soma_single_point_area,
-    }
-    return _dispatch_soma_functions(soma, dispatch_mapping)
+    pass
 
 
 def _soma_single_point_area(morphio_soma):
     """Calculate soma area as a sphere."""
-    return 4.0 * math.pi * get_radius(morphio_soma) ** 2
+    pass
 
 
 def _soma_undefined_area(morphio_soma):
     """Calculate soma as a sphere."""
-    warnings.warn('Approximating soma area by a sphere. {}'.format(morphio_soma))
-    return _soma_single_point_area(morphio_soma)
+    pass
 
 
 def _soma_cylinders_area(morphio_soma):
     """Calculate soma area as a sum of cylinder surfaces withouts caps."""
-    points = np.concatenate(
-        (
-            morphio_soma.points,
-            0.5 * morphio_soma.diameters[:, np.newaxis],
-        ),
-        axis=1,
-    )
-    return sum(morphmath.segment_area((p0, p1)) for p0, p1 in zip(points, points[1:]))
+    pass
 
 
 def _soma_three_point_cylinders_area(morphio_soma):
     """Calculate soma area as a cylinder comprised of three points with the same radius."""
-    r = 0.5 * morphio_soma.diameters[0]
-    h = morphmath.point_dist(morphio_soma.points[1], morphio_soma.points[2])
-    return 2.0 * math.pi * r * h  # ignores the 'end-caps' of the cylinder
+    pass
 
 
 def get_volume(soma):
     """Calculate soma volume."""
-    dispatch_mapping = {
-        SomaType.SOMA_UNDEFINED: _soma_undefined_volume,
-        SomaType.SOMA_SINGLE_POINT: _soma_single_point_volume,
-        SomaType.SOMA_CYLINDERS: _soma_cylinders_volume,
-        SomaType.SOMA_NEUROMORPHO_THREE_POINT_CYLINDERS: _soma_three_point_cylinders_volume,
-        SomaType.SOMA_SIMPLE_CONTOUR: _soma_undefined_volume,
-    }
-    return _dispatch_soma_functions(soma, dispatch_mapping)
+    pass
 
 
 def _soma_single_point_volume(morphio_soma):
     """Calculate soma volume as a sphere."""
-    return 4.0 / 3 * math.pi * get_radius(morphio_soma) ** 3
+    pass
 
 
 def _soma_undefined_volume(morphio_soma):
     """Calculate soma volume as a sphere."""
-    warnings.warn('Approximating soma volume by a sphere. {}'.format(morphio_soma))
-    return _soma_single_point_volume(morphio_soma)
+    pass
 
 
 def _soma_cylinders_volume(morphio_soma):
     """Calculate soma volume as a sum of cylinder volumes."""
-    points = np.concatenate(
-        (
-            morphio_soma.points,
-            0.5 * morphio_soma.diameters[:, np.newaxis],
-        ),
-        axis=1,
-    )
-    return sum(morphmath.segment_volume((p0, p1)) for p0, p1 in zip(points, points[1:]))
+    pass
 
 
 def _soma_three_point_cylinders_volume(morphio_soma):
     """Calculate soma volume as a cylinder of three points and same radius."""
-    return 2.0 * math.pi * get_radius(morphio_soma) ** 3
+    pass
 
 
 def check_overlaps(soma, points, exclude_boundary=False):
     """Check if soma overlaps with points."""
-    dispatch_mapping = {
-        SomaType.SOMA_UNDEFINED: _soma_undefined_overlaps,
-        SomaType.SOMA_SINGLE_POINT: _soma_undefined_overlaps,
-        SomaType.SOMA_CYLINDERS: _soma_cylinders_overlaps,
-        SomaType.SOMA_NEUROMORPHO_THREE_POINT_CYLINDERS: _soma_cylinders_overlaps,
-        SomaType.SOMA_SIMPLE_CONTOUR: _soma_simple_contour_overlaps,
-    }
-    return _dispatch_soma_functions(
-        soma,
-        dispatch_mapping,
-        points=points,
-        exclude_boundary=exclude_boundary,
-    )
+    pass
 
 
 def _soma_undefined_overlaps(morphio_soma, points, exclude_boundary):
     """Check if points overlap with soma approximated as a sphere."""
-    points = np.atleast_2d(np.asarray(points, dtype=np.float64))
-
-    center = get_center(morphio_soma)
-    radius = get_radius(morphio_soma)
-
-    if exclude_boundary:
-        return np.linalg.norm(points - center, axis=1) < radius
-
-    return np.linalg.norm(points - center, axis=1) <= radius
+    pass
 
 
 def _soma_cylinders_overlaps(morphio_soma, points, exclude_boundary):
     """Check if points overlap with soma approximated as a collection of cylinders."""
-    points = np.atleast_2d(np.asarray(points, dtype=np.float64))
-
-    soma_points = np.concatenate(
-        (
-            morphio_soma.points,
-            0.5 * morphio_soma.diameters[:, np.newaxis],
-        ),
-        axis=1,
-    )
-
-    mask = np.ones(len(points)).astype(bool)
-    for p1, p2 in zip(soma_points[:-1], soma_points[1:]):
-        vec = p2[COLS.XYZ] - p1[COLS.XYZ]
-        vec_norm = np.linalg.norm(vec)
-        dot = (points[mask] - p1[COLS.XYZ]).dot(vec) / vec_norm
-
-        cross = np.linalg.norm(np.cross(vec, points[mask]), axis=1) / vec_norm
-        dot_clipped = np.clip(dot / vec_norm, a_min=0, a_max=1)
-        radii = p1[COLS.R] * (1 - dot_clipped) + p2[COLS.R] * dot_clipped
-
-        if exclude_boundary:
-            in_cylinder = (dot > 0) & (dot < vec_norm) & (cross < radii)
-        else:
-            in_cylinder = (dot >= 0) & (dot <= vec_norm) & (cross <= radii)
-        mask[np.where(mask)] = ~in_cylinder
-        if not mask.any():
-            break
-
-    return ~mask
+    pass
 
 
 def _soma_simple_contour_overlaps(morphio_soma, points, exclude_boundary):
     """Check if points overlap with soma approximated as a contour."""
-    # pylint: disable=too-many-locals
-    soma_points = np.concatenate(
-        (
-            morphio_soma.points,
-            0.5 * morphio_soma.diameters[:, np.newaxis],
-        ),
-        axis=1,
-    )
-    center = get_center(morphio_soma)
-
-    points = np.atleast_2d(np.asarray(points, dtype=np.float64))
-
-    # Convert points to angles from the center
-    relative_pts = points - center
-    pt_angles = np.arctan2(relative_pts[:, COLS.Y], relative_pts[:, COLS.X])
-
-    # Convert soma points to angles from the center
-    relative_soma_pts = soma_points[:, COLS.XYZ] - center
-    soma_angles = np.arctan2(relative_soma_pts[:, COLS.Y], relative_soma_pts[:, COLS.X])
-
-    # Order the soma points by ascending angles
-    soma_angle_order = np.argsort(soma_angles)
-    ordered_soma_angles = soma_angles[soma_angle_order]
-    ordered_relative_soma_pts = relative_soma_pts[soma_angle_order]
-
-    # Find the two soma points which form the segment crossed by the one from the center
-    # to the point
-    angles = np.atleast_2d(pt_angles).T - ordered_soma_angles
-    closest_indices = np.argmin(np.abs(angles), axis=1)
-    neighbors = np.ones_like(closest_indices)
-    neighbors[angles[np.arange(len(closest_indices)), closest_indices] < 0] = -1
-    signs = (neighbors == 1) * 2.0 - 1.0
-    neighbors[(closest_indices >= len(relative_soma_pts) - 1) & (neighbors == 1)] = (
-        -len(relative_soma_pts) + 1
-    )
-
-    # Compute the cross product and multiply by neighbors to get the same result as if all
-    # vectors were clockwise
-    cross_z = (
-        np.cross(
-            (
-                ordered_relative_soma_pts[closest_indices + neighbors]
-                - ordered_relative_soma_pts[closest_indices]
-            ),
-            relative_pts - ordered_relative_soma_pts[closest_indices],
-        )[:, COLS.Z]
-        * signs
-    )
-
-    if exclude_boundary:
-        interior_side = cross_z > 0
-    else:
-        interior_side = cross_z >= 0
-
-    return interior_side
+    pass
 
 
 def make_soma(morphio_soma):
